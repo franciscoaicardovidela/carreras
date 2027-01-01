@@ -1,16 +1,15 @@
-# Turbo Circuito (versión Blender)
+# Turbo Circuito
 
-Carrera de coches en 3D: 3 vueltas contra 5 rivales. Materiales PBR, normal map, instancing,
-nubes volumétricas, shadow maps e iluminación global.
+Carrera de coches en 3D: 3 vueltas contra 5 rivales, con materiales PBR, normal maps, instancing,
+nubes volumétricas, shadow maps e iluminación global aproximada.
 
-![Vista del circuito (render en Cycles)](vista.png)
+## Descargar
 
-## Cómo jugar (PC, Blender 5.3)
+En [Releases](../../releases/latest):
 
-1. Descarga este repositorio (**Code > Download ZIP**) y abre `turbo_circuito.blend`.
-2. En la pestaña **Scripting**, elige el texto `turbo_circuito_blender.py` y pulsa **Alt+P**.
-3. En la vista 3D pulsa **N**, abre la pestaña **Turbo** y pulsa **Conducir**.
+- **Windows:** `TurboCircuito.exe` (se abre con Microsoft Edge). Si sale el aviso azul: Más información > Ejecutar de todas formas.
+- **Android:** `TurboCircuito.apk` (hay que permitir instalar apps desconocidas).
 
-Controles: WASD o flechas, Espacio (turbo), R (reiniciar), Esc (salir).
+Controles en PC: flechas o WASD, Espacio (turbo). En Android: botones en pantalla.
 
-Esta versión necesita Blender: no funciona como .exe ni en Android.
+La carpeta `blender/` guarda la versión para Blender (no hace falta para jugar).

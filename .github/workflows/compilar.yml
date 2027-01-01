@@ -1,0 +1,34 @@
+name: Compilar juego
+on:
+  push:
+    branches: [main]
+    paths: ['juego/**', 'windows/**', 'android/**', '.github/workflows/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.23', cache: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Windows
+        run: |
+          cp juego/* windows/
+          cd windows
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o ../TurboCircuito.exe .
+      - name: Android
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp juego/* android/app/src/main/assets/
+          gradle -p android assembleDebug --no-daemon
+          cp android/app/build/outputs/apk/debug/app-debug.apk TurboCircuito.apk
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" TurboCircuito.exe TurboCircuito.apk --title "Turbo Circuito ${{ github.run_number }}" --notes "TurboCircuito.exe para Windows y TurboCircuito.apk para Android." --latest
