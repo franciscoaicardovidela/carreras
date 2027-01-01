@@ -7,9 +7,9 @@ nubes volumétricas, shadow maps e iluminación global aproximada.
 
 En [Releases](../../releases/latest):
 
-- **Windows:** `TurboCircuito.exe` (se abre con Microsoft Edge). Si sale el aviso azul: Más información > Ejecutar de todas formas.
+- **Windows:** `TurboCircuito.exe` (ventana propia; F11 alterna pantalla completa, Alt+F4 sale). Pide una buena tarjeta gráfica; en el menú se puede bajar a Medios. Si sale el aviso azul: Más información > Ejecutar de todas formas.
 - **Android:** `TurboCircuito.apk` (hay que permitir instalar apps desconocidas).
 
-Controles en PC: flechas o WASD, Espacio (turbo). En Android: botones en pantalla.
+Controles en PC: flechas o WASD, Espacio (turbo). En Android: botones en pantalla, que se pueden recolocar desde el menú.
 
 La carpeta `blender/` guarda la versión para Blender (no hace falta para jugar).

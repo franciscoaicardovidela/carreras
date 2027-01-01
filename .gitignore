@@ -1,4 +1,4 @@
-windows/index.html
-windows/three.min.js
-windows/*.exe
+windows/*
+!windows/main.js
+!windows/package.json
 android/app/src/main/assets/
